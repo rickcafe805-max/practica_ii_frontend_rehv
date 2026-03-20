@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NetBeans build script for VideojuegosClient -->
+<project name="VideojuegosClient" default="run" basedir=".">
+    <property name="src.dir"   value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir"  value="dist"/>
+    <property name="main.class" value="com.videojuegos.Principal"/>
+
+    <target name="init">
+        <mkdir dir="${build.dir}/classes"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes"
+               includeantruntime="false" encoding="UTF-8" debug="true">
+            <classpath path="${build.dir}/classes"/>
+        </javac>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath path="${build.dir}/classes"/>
+        </java>
+    </target>
+
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.dir}/VideojuegosClient.jar"
+             basedir="${build.dir}/classes">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
